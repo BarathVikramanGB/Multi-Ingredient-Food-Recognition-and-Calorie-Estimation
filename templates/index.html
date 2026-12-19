@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>SmartBite · animated navbar</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS here (same structure, no files changed) -->
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../static/css/magnific-popup.css">
+    <link rel="stylesheet" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../static/css/themify-icons.css">
+    <link rel="stylesheet" href="../static/css/nice-select.css">
+    <link rel="stylesheet" href="../static/css/flaticon.css">
+    <link rel="stylesheet" href="../static/css/gijgo.css">
+    <link rel="stylesheet" href="../static/css/animate.min.css">
+    <link rel="stylesheet" href="../static/css/slick.css">
+    <link rel="stylesheet" href="../static/css/slicknav.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+
+    <!-- Google Fonts: Inter + Playfair -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ----- base & typography ----- */
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: #f5faff;
+            color: #0b2b44;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3, h4, .heading-font {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== ANIMATED NAVBAR BACKGROUND ===== */
+        .navbar-separate {
+            background: linear-gradient(270deg, #1e4b7c, #0f3457, #2b5f8a, #163a5e);
+            background-size: 300% 300%;
+            animation: navbarGradient 10s ease infinite;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 8px 30px rgba(0, 30, 60, 0.3);
+        }
+
+        @keyframes navbarGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* inner header area transparent to show gradient */
+        .main-header-area {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-bottom: none !important;
+        }
+
+        /* logo & text white for contrast on animated bg */
+        .logo span {
+            font-family: "Playfair Display", serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+            background: none;
+            -webkit-text-fill-color: white;
+        }
+
+        /* navigation links – animated buttons */
+        #navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        #navigation > li > a {
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.6rem 1.5rem !important;
+            border-radius: 40px;
+            color: white !important;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* animated button background effect */
+        #navigation > li > a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        #navigation > li > a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        #navigation > li > a:hover::before {
+            left: 100%;
+        }
+
+        /* CTA button – animated gradient & pulse */
+        .nav-cta-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #ffb347, #ff8c00);
+            background-size: 200% 200%;
+            color: white !important;
+            font-weight: 600;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            animation: ctaPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes ctaPulse {
+            0% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+            50% { box-shadow: 0 15px 30px rgba(255, 140, 0, 0.7); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+        }
+
+        .nav-cta-btn:hover {
+            background: linear-gradient(145deg, #ff8c00, #ffb347);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(255, 140, 0, 0.6);
+            border-color: rgba(255,255,255,0.8);
+            animation: none; /* stop pulse on hover */
+        }
+
+        /* ===== HERO WITH BACKGROUND IMAGE ===== */
+        .hero-enhanced {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            padding: 5rem 0 7rem 0;
+            color: white;
+            z-index: 1;
+            border-top: 4px solid rgba(255,255,255,0.3);
+            box-shadow: inset 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .hero-enhanced::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(10, 42, 68, 0.8), rgba(20, 70, 110, 0.7));
+            z-index: -1;
+        }
+        .hero-title {
+            font-size: 3.3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-shadow: 0 4px 25px rgba(0,0,0,0.5);
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-top: 1rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .stat-item {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(255,255,255,0.35);
+            min-width: 150px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: "Playfair Display", serif;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .input-group.bg-white {
+            background: rgba(255,255,255,0.85) !important;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* all other styles (cards, tables, etc.) remain exactly as before */
+        .section-title {
+            font-size: 2.4rem;
+            color: #0a2a44;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: #1e4b7c;
+            border-radius: 4px;
+        }
+        .insight-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 15px 30px rgba(0,45,85,0.08);
+            border: 1px solid #e1f0ff;
+            height: 100%;
+            transition: 0.2s;
+        }
+        .insight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px rgba(20,60,120,0.12);
+            border-color: #1e4b7c;
+        }
+        .insight-icon {
+            font-size: 2.2rem;
+            color: #1e4b7c;
+            margin-bottom: 1rem;
+        }
+        .insight-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .progress-blue {
+            background: #d4e6ff;
+            border-radius: 30px;
+            height: 10px;
+            margin: 0.8rem 0;
+        }
+        .progress-fill {
+            background: #1e4b7c;
+            height: 10px;
+            border-radius: 30px;
+            width: 0%;
+        }
+
+        /* recipe cards */
+        .single_recepie {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 30px 20px 25px;
+            box-shadow: 0 25px 35px -10px rgba(20, 60, 120, 0.18);
+            transition: 0.25s;
+            margin-bottom: 30px;
+            border: 1px solid #cddff5;
+            position: relative;
+        }
+        .recepie_thumb img {
+            border-radius: 30px;
+            width: 100%;
+            border: 3px solid white;
+            box-shadow: 0 8px 18px rgba(0,40,70,0.15);
+        }
+        .single_recepie h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.9rem;
+            color: #0a2a44;
+            margin: 15px 0 5px;
+        }
+        .macro-row {
+            display: flex;
+            justify-content: space-between;
+            background: #f2f9ff;
+            border-radius: 40px;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .macro-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #1e4b7c;
+        }
+        .macro-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .badge-blue {
+            background: #1e4b7c;
+            color: white;
+            border-radius: 40px;
+            padding: 0.4rem 1.5rem;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .detail-link {
+            color: #1e4b7c;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            display: inline-block;
+        }
+        .detail-link i {
+            transition: 0.2s;
+        }
+        .detail-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* data table */
+        .data-table-wrap {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            box-shadow: 0 20px 35px rgba(0,45,85,0.05);
+            border: 1px solid #e1f0ff;
+        }
+        .table {
+            color: #0b2b44;
+        }
+        .table thead th {
+            border-bottom: 2px solid #1e4b7c;
+            font-weight: 600;
+        }
+
+        /* footer */
+        .copy-right_text {
+            background: #d4e6ff;
+            padding: 35px 0;
+            margin-top: 50px;
+            border-top: 4px solid #1e4b7c;
+        }
+        .footer_border {
+            height: 2px;
+            background: linear-gradient(to right, #1e4b7c, #a0c4ff, #1e4b7c);
+            width: 100%;
+        }
+        /* mobile menu */
+        .mobile_menu .slicknav_menu {
+            background: #1e4b7c;
+        }
+        .slicknav_nav a {
+            color: #f0f8ff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== ANIMATED NAVBAR with gradient background & animated buttons ===== -->
+    <div class="navbar-separate">
+        <div class="header-area">
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <span>SmartBite</span>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a href="{{url_for('index')}}">Home</a></li>
+                                        <li><a href="{{url_for('login')}}">Login</a></li>
+                                        
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block nav-btn-wrap">
+                            <a href="{{url_for('login')}}" class="nav-cta-btn"><i class="fas fa-utensils me-2"></i> Get Started</a>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-enhanced">
+        <div class="container text-center">
+            <h1 class="hero-title" style="color: white;">Multi-Ingredient Food Recognition and Automated Calorie Estimation using Hybrid CNN–YOLO Framework with Portion Size Prediction</h1>
+            <p class="hero-subtitle">Instant food recognition · macro breakdown · smart insights</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">2k+</div>
+                    <div class="stat-label">food images trained</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">estimation accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">cuisine categories</div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-6">
+                    <div class="input-group bg-white rounded-pill p-1">
+                        <input type="text" class="form-control border-0 bg-transparent ps-4" placeholder="Search any food...">
+                        <button class="btn btn-primary rounded-pill px-4" style="background:#1e4b7c; border:none;">Analyze</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insight cards (exactly as before) -->
+    <div class="container my-5">
+        <div class="d-flex align-items-center justify-content-between">
+            <h2 class="section-title">Nutritional intelligence</h2>
+            <a href="#" class="text-decoration-none" style="color:#1e4b7c;">View all insights <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-fire"></i></div>
+                    <h4>Daily trend</h4>
+                    <p class="text-muted">Avg. calories per meal</p>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Breakfast</span><span>430 kcal</span>
+                    </div>
+                    <div class="progress-blue"><div class="progress-fill" style="width:45%"></div></div>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Lunch</span><span>720 kcal</span>
+                    </div>
+                    <div class="progress-blue"><div class="progress-fill" style="width:78%"></div></div>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Dinner</span><span>650 kcal</span>
+                    </div>
+                    <div class="progress-blue"><div class="progress-fill" style="width:70%"></div></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h4>Macro balance</h4>
+                    <p class="mb-2">Carbs · Protein · Fat</p>
+                    <div style="height:120px; position:relative;">
+                        <canvas id="dummyChart" width="150" height="120" style="max-width:100%;"></canvas>
+                        <script>
+                            (function() {
+                                let canvas = document.getElementById('dummyChart');
+                                if (canvas) {
+                                    let ctx = canvas.getContext('2d');
+                                    ctx.clearRect(0,0,150,120);
+                                    ctx.beginPath();
+                                    ctx.arc(60,60,45,0,2*Math.PI);
+                                    ctx.fillStyle = '#d4e6ff';
+                                    ctx.fill();
+                                    ctx.beginPath();
+                                    ctx.moveTo(60,60);
+                                    ctx.arc(60,60,45,0,0.5*Math.PI);
+                                    ctx.fillStyle = '#1e4b7c';
+                                    ctx.fill();
+                                    ctx.beginPath();
+                                    ctx.moveTo(60,60);
+                                    ctx.arc(60,60,45,0.5*Math.PI,1.2*Math.PI);
+                                    ctx.fillStyle = '#3f7eb0';
+                                    ctx.fill();
+                                }
+                            })();
+                        </script>
+                    </div>
+                    <div class="d-flex justify-content-between small fw-semibold mt-2">
+                        <span><span style="color:#1e4b7c;">●</span> Protein 30%</span>
+                        <span><span style="color:#3f7eb0;">●</span> Carbs 45%</span>
+                        <span><span style="color:#a0c4ff;">●</span> Fat 25%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-clock"></i></div>
+                    <h4>Recent scans</h4>
+                    <p class="mb-2"><i class="fas fa-bowl-food me-2"></i>Egg Manchurian · 320 kcal</p>
+                    <p class="mb-2"><i class="fas fa-bowl-food me-2"></i>Veg Bowl · 210 kcal</p>
+                    <p><i class="fas fa-bowl-food me-2"></i>Ramen · 410 kcal</p>
+                    <a href="#" class="detail-link">see all <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-brain"></i></div>
+                    <h4>Model confidence</h4>
+                    <div class="d-flex justify-content-between">
+                        <span>Manchurian</span><span>92%</span>
+                    </div>
+                    <div class="progress-blue"><div class="progress-fill" style="width:92%"></div></div>
+                    <div class="d-flex justify-content-between">
+                        <span>Veg Bowl</span><span>88%</span>
+                    </div>
+                    <div class="progress-blue"><div class="progress-fill" style="width:88%"></div></div>
+                    <div class="d-flex justify-content-between">
+                        <span>Ramen</span><span>94%</span>
+                    </div>
+                    <div class="progress-blue"><div class="progress-fill" style="width:94%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- recepie area with macros -->
+    <div class="container">
+        <h2 class="section-title">Popular predictions</h2>
+        <div class="row">
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <div class="single_recepie text-center">
+                    <div class="recepie_thumb">
+                        <img src="../static/img/recepie/recpie_1.png" alt="Egg Manchurian">
+                    </div>
+                    <h3>Egg Manchurian</h3>
+                    <div class="macro-row">
+                        <div class="macro-item"><span class="macro-value">28g</span><span>protein</span></div>
+                        <div class="macro-item"><span class="macro-value">18g</span><span>fat</span></div>
+                        <div class="macro-item"><span class="macro-value">22g</span><span>carbs</span></div>
+                    </div>
+                    <span class="badge-blue"><i class="fas fa-fire me-1"></i>320 kcal</span>
+                    <div class="mt-2"><a href="#" class="detail-link">view details <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <div class="single_recepie text-center">
+                    <div class="recepie_thumb">
+                        <img src="../static/img/recepie/recpie_2.png" alt="Pure Vegetable Bowl">
+                    </div>
+                    <h3>Pure Veg Bowl</h3>
+                    <div class="macro-row">
+                        <div class="macro-item"><span class="macro-value">12g</span><span>protein</span></div>
+                        <div class="macro-item"><span class="macro-value">9g</span><span>fat</span></div>
+                        <div class="macro-item"><span class="macro-value">35g</span><span>carbs</span></div>
+                    </div>
+                    <span class="badge-blue"><i class="fas fa-fire me-1"></i>210 kcal</span>
+                    <div class="mt-2"><a href="#" class="detail-link">view details <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <div class="single_recepie text-center">
+                    <div class="recepie_thumb">
+                        <img src="../static/img/recepie/recpie_3.png" alt="Egg Masala Ramen">
+                    </div>
+                    <h3>Egg Masala Ramen</h3>
+                    <div class="macro-row">
+                        <div class="macro-item"><span class="macro-value">24g</span><span>protein</span></div>
+                        <div class="macro-item"><span class="macro-value">22g</span><span>fat</span></div>
+                        <div class="macro-item"><span class="macro-value">52g</span><span>carbs</span></div>
+                    </div>
+                    <span class="badge-blue"><i class="fas fa-fire me-1"></i>410 kcal</span>
+                    <div class="mt-2"><a href="#" class="detail-link">view details <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- data table -->
+    <div class="container my-5">
+        <div class="data-table-wrap">
+            <h3 class="heading-font mb-4" style="color:#0a2a44;">Recent food analyses <span style="font-size:1rem; font-family:Inter; margin-left:15px; font-weight:400;">last 7 days</span></h3>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr><th>Food item</th><th>Calories</th><th>Protein</th><th>Fat</th><th>Carbs</th><th>Confidence</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><i class="fas fa-egg me-2"></i>Egg Manchurian</td><td>320 kcal</td><td>28g</td><td>18g</td><td>22g</td><td>92%</td></tr>
+                        <tr><td><i class="fas fa-leaf me-2"></i>Pure Vegetable Bowl</td><td>210 kcal</td><td>12g</td><td>9g</td><td>35g</td><td>88%</td></tr>
+                        <tr><td><i class="fas fa-egg me-2"></i>Egg Masala Ramen</td><td>410 kcal</td><td>24g</td><td>22g</td><td>52g</td><td>94%</td></tr>
+                        <tr><td><i class="fas fa-fish me-2"></i>Grilled Salmon</td><td>520 kcal</td><td>40g</td><td>32g</td><td>5g</td><td>91%</td></tr>
+                        <tr><td><i class="fas fa-bowl-food me-2"></i>Quinoa Salad</td><td>330 kcal</td><td>12g</td><td>18g</td><td>40g</td><td>86%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-end mt-3">
+                <a href="#" class="btn btn-outline-primary rounded-pill" style="border-color:#1e4b7c; color:#1e4b7c;">export data <i class="fas fa-download ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="copy-right_text">
+        <div class="container">
+            <div class="footer_border"></div>
+        </div>
+    </div>
+
+    <!-- JS here (same scripts) -->
+    <script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/owl.carousel.min.js"></script>
+    <script src="../static/js/isotope.pkgd.min.js"></script>
+    <script src="../static/js/ajax-form.js"></script>
+    <script src="../static/js/waypoints.min.js"></script>
+    <script src="../static/js/jquery.counterup.min.js"></script>
+    <script src="../static/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../static/js/scrollIt.js"></script>
+    <script src="../static/js/jquery.scrollUp.min.js"></script>
+    <script src="../static/js/wow.min.js"></script>
+    <script src="../static/js/nice-select.min.js"></script>
+    <script src="../static/js/jquery.slicknav.min.js"></script>
+    <script src="../static/js/jquery.magnific-popup.min.js"></script>
+    <script src="../static/js/plugins.js"></script>
+    <script src="../static/js/gijgo.min.js"></script>
+    <script src="../static/js/contact.js"></script>
+    <script src="../static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="../static/js/jquery.form.js"></script>
+    <script src="../static/js/jquery.validate.min.js"></script>
+    <script src="../static/js/mail-script.js"></script>
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>SmartBite · Charts</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS here (same structure, no files changed) -->
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../static/css/magnific-popup.css">
+    <link rel="stylesheet" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../static/css/themify-icons.css">
+    <link rel="stylesheet" href="../static/css/nice-select.css">
+    <link rel="stylesheet" href="../static/css/flaticon.css">
+    <link rel="stylesheet" href="../static/css/gijgo.css">
+    <link rel="stylesheet" href="../static/css/animate.min.css">
+    <link rel="stylesheet" href="../static/css/slick.css">
+    <link rel="stylesheet" href="../static/css/slicknav.css">
+    <link rel="stylesheet" href="../static/css/chart.css">
+    
+    <!-- Google Fonts for refinement -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* base */
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: #f5faff;
+            color: #0b2b44;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3, h4, .heading-font {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== ANIMATED NAVBAR (exactly same as previous) ===== */
+        .navbar-separate {
+            background: linear-gradient(270deg, #1e4b7c, #0f3457, #2b5f8a, #163a5e);
+            background-size: 300% 300%;
+            animation: navbarGradient 10s ease infinite;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 8px 30px rgba(0, 30, 60, 0.3);
+        }
+
+        @keyframes navbarGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-header-area {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-bottom: none !important;
+        }
+
+        .logo span {
+            font-family: "Playfair Display", serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        #navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        #navigation > li > a {
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.6rem 1.5rem !important;
+            border-radius: 40px;
+            color: white !important;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        #navigation > li > a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        #navigation > li > a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        #navigation > li > a:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #ffb347, #ff8c00);
+            background-size: 200% 200%;
+            color: white !important;
+            font-weight: 600;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            animation: ctaPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes ctaPulse {
+            0% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+            50% { box-shadow: 0 15px 30px rgba(255, 140, 0, 0.7); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+        }
+
+        .nav-cta-btn:hover {
+            background: linear-gradient(145deg, #ff8c00, #ffb347);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(255, 140, 0, 0.6);
+            border-color: rgba(255,255,255,0.8);
+            animation: none;
+        }
+
+        /* bradcam area – refined overlay */
+        .bradcam_area {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0a2a44, #1f5882);
+            position: relative;
+            z-index: 1;
+        }
+        .bradcam_area::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .bradcam_text h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* recepie_header_area – main content */
+        .recepie_header_area {
+            padding: 60px 0;
+        }
+        .recepie_text {
+            background: white;
+            border-radius: 50px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 50px rgba(20, 60, 120, 0.15);
+            border: 1px solid #e1f0ff;
+        }
+        .recepie_text h3:first-child {
+            color: #0a2a44;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .recepie_text h3:first-child:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #1e4b7c;
+            border-radius: 4px;
+        }
+        .recepie_text h3:nth-child(2) {
+            font-size: 2rem;
+            color: #1e4b7c;
+            margin: 20px 0 30px;
+        }
+        
+        /* chart images styling */
+        .chart-container {
+            background: #f8fcff;
+            border-radius: 40px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #e1f0ff;
+            transition: 0.2s;
+        }
+        .chart-container:hover {
+            border-color: #1e4b7c;
+            box-shadow: 0 20px 40px rgba(30,75,124,0.1);
+        }
+        .chart-container h1 {
+            color: #0a2a44;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .chart-container img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+        
+        /* footer */
+        .footer {
+            background: #d4e6ff;
+            padding: 30px 0;
+            border-top: 4px solid #1e4b7c;
+        }
+    </style>
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- ===== ANIMATED NAVBAR (exactly same as previous) ===== -->
+    <div class="navbar-separate">
+        <div class="header-area">
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <span>SmartBite</span>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a href="{{url_for('index')}}">Home</a></li>
+                                        <li><a href="{{url_for('login')}}">Login</a></li>
+                                        <li><a href="{{url_for('recognize')}}">Preview</a></li>
+                                        <li><a href="{{url_for('chart')}}">Chart</a></li>
+                                        <li><a href="{{url_for('index')}}">Logout</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block nav-btn-wrap">
+                            <a href="{{url_for('login')}}" class="nav-cta-btn"><i class="fas fa-utensils me-2"></i> Get Started</a>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- bradcam_area -->
+    <div class="bradcam_area bradcam_bg_1">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="bradcam_text text-center">
+                        <h3>Chart</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /bradcam_area  -->
+
+    <!-- recepie_header_area  -->
+    <div class="recepie_header_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="recepie_text text-center">
+                        <h3>Multi-Ingredient Food Recognition and Automated Calorie Estimation using Hybrid CNN–YOLO Framework with Portion Size Prediction</h3>
+                        <h3>Model Performance Charts</h3>
+
+                        <!-- Model Loss Chart -->
+                        <div class="chart-container">
+                            <h1><i class="fas fa-chart-line me-3" style="color:#1e4b7c;"></i> Model Loss</h1>
+                            <center>
+                                <img src="../static/download.png" alt="Model Loss Chart" style="width:100%; max-width:800px; height:auto;">
+                            </center>
+                            <p class="text-muted mt-3">Training and validation loss over epochs</p>
+                        </div>
+
+                        <!-- Model Accuracy Chart -->
+                        <div class="chart-container">
+                            <h1><i class="fas fa-chart-bar me-3" style="color:#1e4b7c;"></i> Model Accuracy</h1>
+                            <center>
+                                <img src="../static/ss.png" alt="Model Accuracy Chart" style="width:100%; max-width:800px; height:auto;">
+                            </center>
+                            <p class="text-muted mt-3">Training and validation accuracy over epochs</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--/ recepie_header_area  -->
+
+    <!-- footer  -->
+    <footer class="footer">
+        <div class="footer_top">
+            <div class="container">
+                <!-- empty as original -->
+            </div>
+        </div>
+    </footer>
+    <!--/ footer  -->
+
+    <!-- JS here (exactly the same scripts) -->
+    <script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/owl.carousel.min.js"></script>
+    <script src="../static/js/isotope.pkgd.min.js"></script>
+    <script src="../static/js/ajax-form.js"></script>
+    <script src="../static/js/waypoints.min.js"></script>
+    <script src="../static/js/jquery.counterup.min.js"></script>
+    <script src="../static/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../static/js/scrollIt.js"></script>
+    <script src="../static/js/jquery.scrollUp.min.js"></script>
+    <script src="../static/js/wow.min.js"></script>
+    <script src="../static/js/nice-select.min.js"></script>
+    <script src="../static/js/jquery.slicknav.min.js"></script>
+    <script src="../static/js/jquery.magnific-popup.min.js"></script>
+    <script src="../static/js/plugins.js"></script>
+    <script src="../static/js/gijgo.min.js"></script>
+    <script src="../static/js/contact.js"></script>
+    <script src="../static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="../static/js/jquery.form.js"></script>
+    <script src="../static/js/jquery.validate.min.js"></script>
+    <script src="../static/js/mail-script.js"></script>
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>SmartBite · Upload</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS here (same structure, no files changed) -->
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../static/css/magnific-popup.css">
+    <link rel="stylesheet" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../static/css/themify-icons.css">
+    <link rel="stylesheet" href="../static/css/nice-select.css">
+    <link rel="stylesheet" href="../static/css/flaticon.css">
+    <link rel="stylesheet" href="../static/css/gijgo.css">
+    <link rel="stylesheet" href="../static/css/animate.min.css">
+    <link rel="stylesheet" href="../static/css/slick.css">
+    <link rel="stylesheet" href="../static/css/slicknav.css">
+    <link rel="stylesheet" href="../static/css/recog.css">
+    
+    <!-- Google Fonts for refinement -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* base */
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: #f5faff;
+            color: #0b2b44;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3, h4, .heading-font {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== ANIMATED NAVBAR (exactly same as previous) ===== */
+        .navbar-separate {
+            background: linear-gradient(270deg, #1e4b7c, #0f3457, #2b5f8a, #163a5e);
+            background-size: 300% 300%;
+            animation: navbarGradient 10s ease infinite;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 8px 30px rgba(0, 30, 60, 0.3);
+        }
+
+        @keyframes navbarGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-header-area {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-bottom: none !important;
+        }
+
+        .logo span {
+            font-family: "Playfair Display", serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        #navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        #navigation > li > a {
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.6rem 1.5rem !important;
+            border-radius: 40px;
+            color: white !important;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        #navigation > li > a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        #navigation > li > a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        #navigation > li > a:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #ffb347, #ff8c00);
+            background-size: 200% 200%;
+            color: white !important;
+            font-weight: 600;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            animation: ctaPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes ctaPulse {
+            0% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+            50% { box-shadow: 0 15px 30px rgba(255, 140, 0, 0.7); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+        }
+
+        .nav-cta-btn:hover {
+            background: linear-gradient(145deg, #ff8c00, #ffb347);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(255, 140, 0, 0.6);
+            border-color: rgba(255,255,255,0.8);
+            animation: none;
+        }
+
+        /* bradcam area – refined overlay */
+        .bradcam_area {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0a2a44, #1f5882);
+            position: relative;
+            z-index: 1;
+        }
+        .bradcam_area::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .bradcam_text h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* recepie_header_area – main content */
+        .recepie_header_area {
+            padding: 60px 0;
+        }
+        .recepie_text {
+            background: white;
+            border-radius: 50px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 50px rgba(20, 60, 120, 0.15);
+            border: 1px solid #e1f0ff;
+        }
+        .recepie_text h3:first-child {
+            color: #0a2a44;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .recepie_text h3:first-child:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #1e4b7c;
+            border-radius: 4px;
+        }
+        
+        /* upload form styling */
+        .upload-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #f8fcff;
+            border-radius: 40px;
+            border: 2px dashed #1e4b7c;
+        }
+        .form-controls {
+            background: white;
+            border: 2px solid #e1f0ff;
+            border-radius: 50px;
+            padding: 15px 20px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .btn-success {
+            background: #1e4b7c;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 20px rgba(30, 75, 124, 0.3);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+            min-width: 200px;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #0f3457;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px rgba(15, 52, 87, 0.4);
+        }
+        .btn-success:first-of-type {
+            background: #ff8c00;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3);
+        }
+        .btn-success:first-of-type:hover {
+            background: #e07b00;
+        }
+        h2 {
+            color: #0a2a44;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .form-group {
+            margin-top: 20px;
+        }
+        
+        /* footer */
+        .footer {
+            background: #d4e6ff;
+            padding: 30px 0;
+            border-top: 4px solid #1e4b7c;
+        }
+    </style>
+
+    <!-- original scripts -->
+    <script>
+        function showAlert() {
+            alert("Click the Recognize button to predict the result");
+        }
+    </script>
+    <script type="text/javascript" src="jquery.js"></script>
+    <link
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="http://fonts.googleapis.com/css?family=Open+Sans+Condensed:300"
+      rel="stylesheet"
+      type="text/css"
+    />
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- ===== ANIMATED NAVBAR (exactly same as previous) ===== -->
+    <div class="navbar-separate">
+        <div class="header-area">
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <span>SmartBite</span>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a href="{{url_for('index')}}">Home</a></li>
+                                        <li><a href="{{url_for('login')}}">Login</a></li>
+                                        <li><a href="{{url_for('recognize')}}">Preview</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block nav-btn-wrap">
+                            <a href="{{url_for('login')}}" class="nav-cta-btn"><i class="fas fa-utensils me-2"></i> Get Started</a>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- bradcam_area  -->
+    <div class="bradcam_area bradcam_bg_1">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="bradcam_text text-center">
+                        <h3>Upload the Images</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /bradcam_area  -->
+
+    <!-- recepie_header_area  -->
+    <div class="recepie_header_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="recepie_text text-center">
+                        <h3>Multi-Ingredient Food Recognition and Automated Calorie Estimation using Hybrid CNN–YOLO Framework with Portion Size Prediction</h3>
+
+                        <div class="upload-container">
+                            <h2><i class="fas fa-cloud-upload-alt me-3" style="color:#1e4b7c;"></i>Upload food images</h2>
+                            <form method="POST" action="/upload" enctype="multipart/form-data">
+                                <input class="form-controls" type="file" name="img" accept="image/*" onchange="previewImage();" multiple />
+                                </br>
+                                <input class="btn btn-success" onclick="showAlert()" type="submit" value="Upload Images" />
+                            </form>
+                            </br>
+                            <div class="form-group">
+                                <form action="/predict">
+                                    <input class="btn btn-success" type="submit" class="sub" value="Recognize & Predict" />
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--/ recepie_header_area  -->
+
+    <!-- footer  -->
+    <footer class="footer">
+        <div class="footer_top">
+            <div class="container">
+                <!-- empty as original -->
+            </div>
+        </div>
+    </footer>
+    <!--/ footer  -->
+
+    <!-- JS here (exactly the same scripts) -->
+    <script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/owl.carousel.min.js"></script>
+    <script src="../static/js/isotope.pkgd.min.js"></script>
+    <script src="../static/js/ajax-form.js"></script>
+    <script src="../static/js/waypoints.min.js"></script>
+    <script src="../static/js/jquery.counterup.min.js"></script>
+    <script src="../static/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../static/js/scrollIt.js"></script>
+    <script src="../static/js/jquery.scrollUp.min.js"></script>
+    <script src="../static/js/wow.min.js"></script>
+    <script src="../static/js/nice-select.min.js"></script>
+    <script src="../static/js/jquery.slicknav.min.js"></script>
+    <script src="../static/js/jquery.magnific-popup.min.js"></script>
+    <script src="../static/js/plugins.js"></script>
+    <script src="../static/js/gijgo.min.js"></script>
+    <script src="../static/js/contact.js"></script>
+    <script src="../static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="../static/js/jquery.form.js"></script>
+    <script src="../static/js/jquery.validate.min.js"></script>
+    <script src="../static/js/mail-script.js"></script>
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>SmartBite · Results</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS here (same structure, no files changed) -->
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../static/css/magnific-popup.css">
+    <link rel="stylesheet" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../static/css/themify-icons.css">
+    <link rel="stylesheet" href="../static/css/nice-select.css">
+    <link rel="stylesheet" href="../static/css/flaticon.css">
+    <link rel="stylesheet" href="../static/css/gijgo.css">
+    <link rel="stylesheet" href="../static/css/animate.min.css">
+    <link rel="stylesheet" href="../static/css/slick.css">
+    <link rel="stylesheet" href="../static/css/slicknav.css">
+    <link rel="stylesheet" href="../static/css/result.css">
+    
+    <!-- Google Fonts for refinement -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- original external resources -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" rel="stylesheet"/>
+    <style>
+        /* base */
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: #f5faff;
+            color: #0b2b44;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3, h4, .heading-font {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== ANIMATED NAVBAR (exactly same as previous) ===== */
+        .navbar-separate {
+            background: linear-gradient(270deg, #1e4b7c, #0f3457, #2b5f8a, #163a5e);
+            background-size: 300% 300%;
+            animation: navbarGradient 10s ease infinite;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 8px 30px rgba(0, 30, 60, 0.3);
+        }
+
+        @keyframes navbarGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-header-area {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-bottom: none !important;
+        }
+
+        .logo span {
+            font-family: "Playfair Display", serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        #navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        #navigation > li > a {
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.6rem 1.5rem !important;
+            border-radius: 40px;
+            color: white !important;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        #navigation > li > a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        #navigation > li > a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        #navigation > li > a:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #ffb347, #ff8c00);
+            background-size: 200% 200%;
+            color: white !important;
+            font-weight: 600;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            animation: ctaPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes ctaPulse {
+            0% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+            50% { box-shadow: 0 15px 30px rgba(255, 140, 0, 0.7); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+        }
+
+        .nav-cta-btn:hover {
+            background: linear-gradient(145deg, #ff8c00, #ffb347);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(255, 140, 0, 0.6);
+            border-color: rgba(255,255,255,0.8);
+            animation: none;
+        }
+
+        /* bradcam area – refined overlay */
+        .bradcam_area {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0a2a44, #1f5882);
+            position: relative;
+            z-index: 1;
+        }
+        .bradcam_area::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .bradcam_text h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* main content area */
+        .recepie_header_area {
+            padding: 60px 0;
+        }
+        .recepie_text {
+            background: white;
+            border-radius: 50px;
+            padding: 40px;
+            box-shadow: 0 30px 50px rgba(20, 60, 120, 0.15);
+            border: 1px solid #e1f0ff;
+        }
+        .recepie_text h3:first-child {
+            color: #0a2a44;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* result styling */
+        .containers {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        fieldset {
+            border: 2px solid #e1f0ff;
+            border-radius: 40px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #f8fcff;
+            max-width: 600px;
+        }
+        fieldset img {
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+        .qcont {
+            color: #1e4b7c;
+            font-size: 2.2rem;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f0f7ff;
+            border-radius: 60px;
+            display: inline-block;
+        }
+        .qcont:first-letter {
+            text-transform: capitalize;
+        }
+        #piechart {
+            border-radius: 40px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 30px auto;
+            width: 100% !important;
+            height: auto !important;
+            max-width: 800px;
+        }
+        h2 {
+            color: #0a2a44;
+            font-size: 2rem;
+            margin: 40px 0 20px;
+        }
+        
+        /* footer */
+        .footer {
+            background: #d4e6ff;
+            padding: 30px 0;
+            border-top: 4px solid #1e4b7c;
+            margin-top: 50px;
+        }
+    </style>
+
+    <!-- original chart scripts -->
+    <script src="http://d3js.org/d3.v3.min.js"></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- ===== ANIMATED NAVBAR (exactly same as previous) ===== -->
+    <div class="navbar-separate">
+        <div class="header-area">
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <span>SmartBite</span>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a href="{{url_for('index')}}">Home</a></li>
+                                        <li><a href="{{url_for('login')}}">Login</a></li>
+                                        <li><a href="{{url_for('recognize')}}">Preview</a></li>
+                                        <li><a href="{{url_for('chart')}}">Chart</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block nav-btn-wrap">
+                            <a href="{{url_for('login')}}" class="nav-cta-btn"><i class="fas fa-utensils me-2"></i> Get Started</a>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- bradcam_area  -->
+    <div class="bradcam_area bradcam_bg_1">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="bradcam_text text-center">
+                        <h3>Result</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /bradcam_area  -->
+
+    <!-- recepie_header_area  -->
+    <div class="recepie_header_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-12">
+                    <div class="recepie_text text-center">
+                        <h3>Multi-Ingredient Food Recognition and Automated Calorie Estimation using Hybrid CNN–YOLO Framework with Portion Size Prediction</h3>
+                        
+                        <div class="containers">
+                            <h2 class="heading-font">Analysis Result</h2>
+
+                            <!-- image display -->
+                            {% for p in pack %}
+                                <fieldset>
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <img src="{{ p.image }}" width="100%" style="max-width:360px; height:auto;" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            {% endfor %}
+
+                            <!-- prediction text -->
+                            <h2 class="qcont"><i class="fas fa-utensils me-3" style="color:#1e4b7c;"></i> {{ prediction }}</h2>
+
+                            <!-- nutrition chart -->
+                            <h2><i class="fas fa-chart-pie me-3" style="color:#1e4b7c;"></i>Nutrition Report</h2>
+                            <div id="piechart" style="width: 100%; max-width:800px; height:500px; margin:0 auto;">
+                                <script type="text/javascript">
+                                    // Load google charts
+                                    google.charts.load('current', {'packages': ['corechart']});
+                                    google.charts.setOnLoadCallback(drawChart);
+
+                                    // Draw the chart and set the chart values
+                                    function drawChart() {
+                                        let dataset = [];
+                                        dataset.push(['name', 'value']);
+                                        let wholefood = {{ whole_nutrition|safe }};
+                                        wholefood.forEach(element => dataset.push([element.name, element.value]));
+                                        console.log(dataset);
+                                        let data = google.visualization.arrayToDataTable(dataset);
+
+                                        // Optional: add a title and set the width and height of the chart
+                                        let options = {
+                                            is3D: false,
+                                            backgroundColor: 'transparent',
+                                            legend: {textStyle: {color: '#0b2b44', fontSize: 14}},
+                                            chartArea: {width: '80%', height: '80%'},
+                                            colors: ['#1e4b7c', '#ff8c00', '#2b5f8a', '#ffb347', '#0f3457']
+                                        };
+
+                                        // Display the chart inside the <div> element with id="piechart"
+                                        let chart = new google.visualization.PieChart(document.getElementById('piechart'));
+                                        chart.draw(data, options);
+                                    }
+                                </script>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--/ recepie_header_area  -->
+
+    <!-- footer  -->
+    <footer class="footer">
+        <div class="footer_top">
+            <div class="container">
+                <!-- empty as original -->
+            </div>
+        </div>
+    </footer>
+    <!--/ footer  -->
+
+    <!-- JS here (exactly the same scripts) -->
+    <script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/owl.carousel.min.js"></script>
+    <script src="../static/js/isotope.pkgd.min.js"></script>
+    <script src="../static/js/ajax-form.js"></script>
+    <script src="../static/js/waypoints.min.js"></script>
+    <script src="../static/js/jquery.counterup.min.js"></script>
+    <script src="../static/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../static/js/scrollIt.js"></script>
+    <script src="../static/js/jquery.scrollUp.min.js"></script>
+    <script src="../static/js/wow.min.js"></script>
+    <script src="../static/js/nice-select.min.js"></script>
+    <script src="../static/js/jquery.slicknav.min.js"></script>
+    <script src="../static/js/jquery.magnific-popup.min.js"></script>
+    <script src="../static/js/plugins.js"></script>
+    <script src="../static/js/gijgo.min.js"></script>
+    <script src="../static/js/contact.js"></script>
+    <script src="../static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="../static/js/jquery.form.js"></script>
+    <script src="../static/js/jquery.validate.min.js"></script>
+    <script src="../static/js/mail-script.js"></script>
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>SmartBite · Login</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS here (same structure, no files changed) -->
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../static/css/magnific-popup.css">
+    <link rel="stylesheet" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../static/css/themify-icons.css">
+    <link rel="stylesheet" href="../static/css/nice-select.css">
+    <link rel="stylesheet" href="../static/css/flaticon.css">
+    <link rel="stylesheet" href="../static/css/gijgo.css">
+    <link rel="stylesheet" href="../static/css/animate.min.css">
+    <link rel="stylesheet" href="../static/css/slick.css">
+    <link rel="stylesheet" href="../static/css/slicknav.css">
+    <link rel="stylesheet" href="../static/css/login.css">
+    
+    <!-- Google Fonts for refinement -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* base */
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            background: #f5faff;
+            color: #0b2b44;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3, h4, .heading-font {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* ===== ANIMATED NAVBAR (exactly same as previous) ===== */
+        .navbar-separate {
+            background: linear-gradient(270deg, #1e4b7c, #0f3457, #2b5f8a, #163a5e);
+            background-size: 300% 300%;
+            animation: navbarGradient 10s ease infinite;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 8px 30px rgba(0, 30, 60, 0.3);
+        }
+
+        @keyframes navbarGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-header-area {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-bottom: none !important;
+        }
+
+        .logo span {
+            font-family: "Playfair Display", serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        #navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        #navigation > li > a {
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.6rem 1.5rem !important;
+            border-radius: 40px;
+            color: white !important;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        #navigation > li > a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        #navigation > li > a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        #navigation > li > a:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta-btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #ffb347, #ff8c00);
+            background-size: 200% 200%;
+            color: white !important;
+            font-weight: 600;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            animation: ctaPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes ctaPulse {
+            0% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+            50% { box-shadow: 0 15px 30px rgba(255, 140, 0, 0.7); transform: scale(1.02); }
+            100% { box-shadow: 0 10px 20px rgba(255, 140, 0, 0.4); }
+        }
+
+        .nav-cta-btn:hover {
+            background: linear-gradient(145deg, #ff8c00, #ffb347);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(255, 140, 0, 0.6);
+            border-color: rgba(255,255,255,0.8);
+            animation: none;
+        }
+
+        /* bradcam area – refined overlay (keeping original class) */
+        .bradcam_area {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #0a2a44, #1f5882);
+            position: relative;
+            z-index: 1;
+        }
+        .bradcam_area::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .bradcam_text h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* recepie_header_area – main content */
+        .recepie_header_area {
+            padding: 60px 0;
+        }
+        .recepie_text {
+            background: white;
+            border-radius: 50px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 50px rgba(20, 60, 120, 0.15);
+            border: 1px solid #e1f0ff;
+        }
+        .recepie_text h3:first-child {
+            color: #0a2a44;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .recepie_text h3:first-child:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #1e4b7c;
+            border-radius: 4px;
+        }
+        .recepie_text h3:nth-child(3) {
+            font-size: 2rem;
+            color: #1e4b7c;
+            margin: 20px 0;
+        }
+        
+        /* login form styling – centered, elegant */
+        .control-group {
+            text-align: left;
+            margin-bottom: 1.2rem;
+        }
+        .control-label {
+            font-weight: 600;
+            color: #0b2b44;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        .form-control {
+            border: 2px solid #e1f0ff;
+            border-radius: 40px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: #f8fcff;
+        }
+        .form-control:focus {
+            border-color: #1e4b7c;
+            box-shadow: 0 0 0 4px rgba(30, 75, 124, 0.15);
+            outline: none;
+        }
+        .btn-primary {
+            background: #1e4b7c;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(30, 75, 124, 0.3);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+            min-width: 160px;
+        }
+        .btn-primary:hover {
+            background: #0f3457;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px rgba(15, 52, 87, 0.4);
+        }
+        /* responsive adjustments */
+        @media (max-width: 991px) {
+            .col-md-5.col-lg-4[style*="margin-left:300px"] {
+                margin-left: 0 !important;
+            }
+            .col-md-6.col-lg-4[style*="margin-left:-150px"] {
+                margin-left: 0 !important;
+                text-align: center;
+            }
+            .recepie_text {
+                padding: 30px 20px;
+            }
+        }
+        /* footer minimal */
+        .footer {
+            background: #d4e6ff;
+            padding: 30px 0;
+            border-top: 4px solid #1e4b7c;
+        }
+    </style>
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- ===== ANIMATED NAVBAR (exactly same as previous) ===== -->
+    <div class="navbar-separate">
+        <div class="header-area">
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-xl-3 col-lg-2">
+                            <div class="logo">
+                                <span>SmartBite</span>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a href="{{url_for('index')}}">Home</a></li>
+                                        <li><a href="{{url_for('login')}}">Login</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block nav-btn-wrap">
+                            <a href="{{url_for('login')}}" class="nav-cta-btn"><i class="fas fa-utensils me-2"></i> Get Started</a>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- bradcam_area  (same class, enhanced) -->
+    <div class="bradcam_area bradcam_bg_1">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="bradcam_text text-center">
+                        <h3>Login</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /bradcam_area  -->
+
+    <!-- recepie_header_area  (main content) -->
+    <div class="recepie_header_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-10">
+                    <div class="recepie_text text-center">
+                        <h3>Multi-Ingredient Food Recognition and Automated Calorie Estimation using Hybrid CNN–YOLO Framework with Portion Size Prediction</h3>
+                        <br>
+                        <h3>Login</h3>
+
+                        <!-- login script (exactly as original) -->
+                        <script>
+                            addEventListener("load", function () {
+                                setTimeout(hideURLbar, 0);
+                            }, false);
+                    
+                            function hideURLbar() {
+                                window.scrollTo(0, 1);
+                            }
+                    
+                            function login(){
+                                var uname = document.getElementById("uname").value;
+                                var pwd = document.getElementById("pwd").value;
+                    
+                                if(uname == "admin" && pwd == "admin") {
+                                    alert("Login Success!");
+                                    window.location = "{{url_for('recognize')}}";
+                                    return false;
+                                } else {
+                                    alert("Invalid Credentials!");
+                                }
+                            }
+                        </script>
+
+                        <!-- Portfolio Section (same structure, but refined) -->
+                        <section class="page-section portfolio" id="portfolio">
+                            <div class="row justify-content-center">
+                                <div class="col-md-8 col-lg-6">
+                                    <div class="control-group">
+                                        <label class="control-label" for="uname"><b>Username</b></label>
+                                        <div class="controls">
+                                            <input type="text" id="uname" name="uname" placeholder="Enter your username" class="form-control">
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="control-group">
+                                        <label class="control-label" for="pwd"><b>Password</b></label>
+                                        <div class="controls">
+                                            <input type="password" id="pwd" name="pwd" placeholder="••••••••" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="control-group mt-4">
+                                        <div class="controls">
+                                            <input type="button" class="btn btn-primary" value="Login" onclick="login()">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div> <!-- end recepie_text -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--/ recepie_header_area  -->
+
+    <!-- footer  (exact same structure) -->
+    <footer class="footer">
+        <div class="footer_top">
+            <div class="container">
+                <!-- empty as original -->
+            </div>
+        </div>
+    </footer>
+    <!--/ footer  -->
+
+    <!-- JS here (exactly the same scripts) -->
+    <script src="../static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="../static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/owl.carousel.min.js"></script>
+    <script src="../static/js/isotope.pkgd.min.js"></script>
+    <script src="../static/js/ajax-form.js"></script>
+    <script src="../static/js/waypoints.min.js"></script>
+    <script src="../static/js/jquery.counterup.min.js"></script>
+    <script src="../static/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../static/js/scrollIt.js"></script>
+    <script src="../static/js/jquery.scrollUp.min.js"></script>
+    <script src="../static/js/wow.min.js"></script>
+    <script src="../static/js/nice-select.min.js"></script>
+    <script src="../static/js/jquery.slicknav.min.js"></script>
+    <script src="../static/js/jquery.magnific-popup.min.js"></script>
+    <script src="../static/js/plugins.js"></script>
+    <script src="../static/js/gijgo.min.js"></script>
+    <script src="../static/js/contact.js"></script>
+    <script src="../static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="../static/js/jquery.form.js"></script>
+    <script src="../static/js/jquery.validate.min.js"></script>
+    <script src="../static/js/mail-script.js"></script>
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
