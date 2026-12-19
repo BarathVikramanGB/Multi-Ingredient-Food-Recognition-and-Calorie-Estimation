@@ -1,0 +1,11 @@
+Algorithm / Model Used: YOYO Architecture.
+
+Training Accuracy:98.00%.
+Validation Accuracy of 98.00%.
+
+Dataset: 
+https://www.kaggle.com/datasets/jayaprakashpondy/food-101-dataset
+
+
+
+
